@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["score","verdict","criteria_breakdown","strengths","gaps","missing_info","cannot_assess","summary"],
+  "additionalProperties": false,
+  "properties": {
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "verdict": {"type": "string", "enum": ["strong","questionable","insufficient_data"]},
+    "criteria_breakdown": {
+      "type": "object",
+      "required": ["must_have_skills","experience_years","stack_relevance","achievements_signals"],
+      "additionalProperties": false,
+      "properties": {
+        "must_have_skills":    {"$ref": "#/definitions/criterion40"},
+        "experience_years":    {"$ref": "#/definitions/criterion20"},
+        "stack_relevance":     {"$ref": "#/definitions/criterion20"},
+        "achievements_signals":{"$ref": "#/definitions/criterion20"}
+      }
+    },
+    "strengths": {"type": "array", "items": {"$ref": "#/definitions/point"}},
+    "gaps":      {"type": "array", "items": {"$ref": "#/definitions/point"}},
+    "missing_info": {"type": "array", "items": {"type": "string"}},
+    "cannot_assess": {"type": "array", "items": {"type": "string"}},
+    "summary": {"type": "string", "minLength": 50}
+  },
+  "definitions": {
+    "criterion40": {
+      "type": "object",
+      "required": ["max","given","comment"],
+      "additionalProperties": false,
+      "properties": {
+        "max": {"const": 40},
+        "given": {"type": "integer", "minimum": 0, "maximum": 40},
+        "comment": {"type": "string"}
+      }
+    },
+    "criterion20": {
+      "type": "object",
+      "required": ["max","given","comment"],
+      "additionalProperties": false,
+      "properties": {
+        "max": {"const": 20},
+        "given": {"type": "integer", "minimum": 0, "maximum": 20},
+        "comment": {"type": "string"}
+      }
+    },
+    "point": {
+      "type": "object",
+      "required": ["point","evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "point": {"type": "string", "minLength": 5},
+        "evidence": {"type": "string", "minLength": 5}
+      }
+    }
+  }
+}

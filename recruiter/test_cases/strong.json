@@ -1,0 +1,6 @@
+{
+  "id": "strong",
+  "expected_verdict": "strong",
+  "expected_score_range": [75, 100],
+  "resume": "Иван Петров, backend-разработчик, Санкт-Петербург.\nОпыт: 5 лет коммерческой разработки на Python.\n2021–2024, Fintech-стартап, Senior Python Developer:\n- Спроектировал REST API на FastAPI для платёжного сервиса, 120 rps, p95 < 80 мс.\n- Перевёл монолит на PostgreSQL с шардированием, сократил время отчётов с 40 до 3 секунд.\n- Внедрил Docker и CI/CD на GitLab, время деплоя с 40 минут до 6.\n- Настроил Celery + Redis для фоновых платежей, 0 потерь задач за год.\n2019–2021, e-commerce, Python Developer:\n- Django + DRF, интернет-магазин на 50k SKU.\n- Kubernetes для staging-окружения.\nАнглийский: C1 (IELTS 7.5).\nGit — ежедневно, code review, trunk-based development."
+}
