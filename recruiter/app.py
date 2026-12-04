@@ -11,9 +11,9 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # Загружаем настройки с принудительной перезаписью
 load_dotenv(find_dotenv(), override=True)
 
-BASE_URL = os.getenv("OPENAI_BASE_URL", "https://ai.tatnet.cloud/v1")
-API_KEY = os.getenv("OPENAI_API_KEY", "")
-MODEL = os.getenv("MODEL_DEFAULT", "glm-5.2")
+BASE_URL = os.getenv("OPENAI_BASE_URL") or st.secrets.get("OPENAI_BASE_URL", "https://ai.tatnet.cloud/v1")
+API_KEY = os.getenv("OPENAI_API_KEY") or st.secrets.get("OPENAI_API_KEY", "")
+MODEL = os.getenv("MODEL_DEFAULT") or st.secrets.get("MODEL_DEFAULT", "glm-5.2")
 
 st.set_page_config(page_title="AI Recruiter", page_icon="🧐", layout="wide")
 
