@@ -24,6 +24,7 @@ with st.sidebar:
     
     # ОТЛАДКА КЛЮЧА: Показываем длину и точный вид (с невидимыми символами)
     if API_KEY:
+         pass
        # st.write(f"Длина ключа: {len(API_KEY)}")
        # st.write(f"Ключ целиком: {repr(API_KEY)}")
     else:
